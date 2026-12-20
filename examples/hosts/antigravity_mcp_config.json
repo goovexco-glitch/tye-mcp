@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "tye": {
+      "command": "uvx",
+      "args": [
+        "tye-mcp@0.2.0"
+      ],
+      "env": {
+        "TYE_API_KEY_FILE": "~/.tye/api_key"
+      }
+    }
+  }
+}

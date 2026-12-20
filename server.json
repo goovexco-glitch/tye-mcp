@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.tylellm/tye-mcp",
+  "title": "ty\\e CAD",
+  "description": "Design solid CAD parts with ty\\e and save STEP files locally. Needs a ty\\e API key.",
+  "version": "0.2.0",
+  "websiteUrl": "https://tylellm.com",
+  "repository": {
+    "url": "https://github.com/goovexco-glitch/tye-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {"src": "https://raw.githubusercontent.com/goovexco-glitch/tye-mcp/v0.2.0/assets/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"]}
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "tye-mcp",
+      "version": "0.2.0",
+      "runtimeHint": "uvx",
+      "transport": {"type": "stdio"},
+      "environmentVariables": [
+        {"name": "TYE_API_KEY_FILE", "description": "Full path of a text file that holds your ty\\e API key, for example ~/.tye/api_key", "isRequired": false, "format": "filepath"},
+        {"name": "TYE_API_KEY", "description": "ty\\e API key (Settings > API); use TYE_API_KEY_FILE if you can", "isRequired": false, "isSecret": true, "format": "string"},
+        {"name": "TYE_OUTPUT_DIR", "description": "Folder for STEP files", "isRequired": false, "format": "filepath"}
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/goovexco-glitch/tye-mcp/releases/download/v0.2.0/tye-mcp-0.2.0.mcpb",
+      "fileSha256": "568a2d8d54512bee1ac26ebf734d0ce68d081f4bb499a1029b305811e4ce1885",
+      "transport": {"type": "stdio"}
+    }
+  ]
+}

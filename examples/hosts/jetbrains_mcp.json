@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tye": {
+      "command": "ABSOLUTE_PATH_TO_UVX",
+      "args": [
+        "tye-mcp@0.2.0"
+      ]
+    }
+  }
+}

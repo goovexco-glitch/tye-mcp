@@ -1,0 +1,1 @@
+claude mcp add --env TYE_API_KEY_FILE=~/.tye/api_key --env TYE_BUILD_TIMEOUT_S=120 --transport stdio --scope user tye -- uvx tye-mcp@0.2.0

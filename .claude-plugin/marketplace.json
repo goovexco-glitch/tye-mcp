@@ -1,0 +1,17 @@
+{
+  "name": "tye",
+  "owner": {
+    "name": "Goove X Co.,Ltd.",
+    "url": "https://tylellm.com"
+  },
+  "description": "ty\\e plugins for Claude Code",
+  "plugins": [
+    {
+      "name": "tye-mcp",
+      "source": "./plugins/tye-mcp",
+      "description": "ty\\e CAD: design solid parts and save STEP files with your ty\\e API key",
+      "category": "design",
+      "homepage": "https://github.com/goovexco-glitch/tye-mcp#readme"
+    }
+  ]
+}

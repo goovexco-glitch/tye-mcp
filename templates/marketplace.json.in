@@ -1,0 +1,17 @@
+{
+  "name": "@@MARKETPLACE@@",
+  "owner": {
+    "name": "@@AUTHOR@@",
+    "url": "@@HOMEPAGE@@"
+  },
+  "description": "ty\\e plugins for Claude Code",
+  "plugins": [
+    {
+      "name": "tye-mcp",
+      "source": "./plugins/tye-mcp",
+      "description": "ty\\e CAD: design solid parts and save STEP files with your ty\\e API key",
+      "category": "design",
+      "homepage": "@@DOCS_URL@@"
+    }
+  ]
+}

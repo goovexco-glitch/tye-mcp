@@ -1,0 +1,35 @@
+[build-system]
+requires = ["flit_core>=3.12,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "@@PYPI_NAME@@"
+version = "@@VERSION@@"
+description = "Design solid CAD parts with ty\\e and save STEP files (MCP server)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "@@LICENSE@@"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "@@AUTHOR@@"}]
+keywords = ["mcp", "cad", "step", "3d"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "@@HOMEPAGE@@"
+Documentation = "@@DOCS_URL@@"
+Source = "@@REPO_URL@@"
+Issues = "@@SUPPORT_URL@@"
+Changelog = "@@REPO_URL@@/blob/v@@VERSION@@/CHANGELOG.md"
+
+[project.scripts]
+tye-mcp = "tye_mcp.tye_mcp_server:cli"
+
+[tool.flit.module]
+name = "tye_mcp"

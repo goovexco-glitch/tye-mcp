@@ -1,0 +1,11 @@
+name: tye
+version: 0.2.0
+schema: v1
+mcpServers:
+  - name: tye
+    type: stdio
+    command: ABSOLUTE_PATH_TO_UVX
+    args:
+      - tye-mcp@0.2.0
+    env:
+      TYE_API_KEY: ${{ secrets.TYE_API_KEY }}

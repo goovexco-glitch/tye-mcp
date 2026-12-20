@@ -1,0 +1,97 @@
+{
+  "manifest_version": "0.4",
+  "name": "tye-mcp",
+  "display_name": "tye CAD (local, uv TRIAL)",
+  "version": "0.2.0",
+  "description": "TRIAL build for testing only. Design solid CAD parts with ty\\e and save them as STEP files on this computer, using your own ty\\e API key. uv runs the server, so no Python installation of your own is needed.",
+  "long_description": "TRIAL build of tye-mcp 0.2.0 for testing only: uv starts the server (uv run), so no Python installation of your own is needed. uv may create a .venv folder inside the extension folder at the first start.\n\nSent to ty\\e, only by tye_build_step: the feature list (op, params, inputs and label of each feature), the vars, the base file name, your API key and the User-Agent tye-mcp/0.2.0. Not sent: the conversation, file paths or anything else on this computer. No telemetry.\n\nDocumentation: https://github.com/goovexco-glitch/tye-mcp#readme",
+  "author": {
+    "name": "Goove X Co.,Ltd.",
+    "url": "https://tylellm.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/goovexco-glitch/tye-mcp"
+  },
+  "homepage": "https://tylellm.com",
+  "documentation": "https://github.com/goovexco-glitch/tye-mcp#readme",
+  "support": "https://github.com/goovexco-glitch/tye-mcp/issues",
+  "icon": "icon.png",
+  "icons": [
+    {"src": "icon.png", "size": "512x512"}
+  ],
+  "server": {
+    "type": "uv",
+    "entry_point": "src/tye_mcp/tye_mcp_server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "src/tye_mcp/tye_mcp_server.py"],
+      "env": {
+        "TYE_API_KEY": "${user_config.api_key}",
+        "TYE_API_KEY_FILE": "",
+        "TYE_OUTPUT_DIR": "${user_config.output_dir}",
+        "TYE_PROXY": "${user_config.proxy}",
+        "TYE_CA_FILE": "${user_config.ca_file}",
+        "TYE_BASE_URL": "",
+        "TYE_ALLOW_OTHER_BASE_URL": "",
+        "TYE_HOST": "mcpb"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "tye_recipe_guide",
+      "description": "Returns one topic of the ty\\e recipe guide (overview, operations, generators, placement, examples, errors). No network call."
+    },
+    {
+      "name": "tye_check_recipe",
+      "description": "Checks a recipe or a features list on this computer and lists the errors and warnings to fix before building. No network call."
+    },
+    {
+      "name": "tye_build_step",
+      "description": "Sends a checked recipe to the ty\\e build service with your API key and saves the returned STEP file as a new file in the output folder."
+    },
+    {
+      "name": "tye_list_builds",
+      "description": "Lists the STEP files this extension has saved, newest first, with size and SHA-256. No network call."
+    }
+  ],
+  "tools_generated": false,
+  "keywords": ["cad", "step", "3d", "solid", "tye", "mcp", "uv"],
+  "license": "Apache-2.0",
+  "privacy_policies": ["https://tylellm.com/privacy"],
+  "compatibility": {
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "ty\\e API key",
+      "description": "Your ty\\e API key from ty\\e Settings > API. It starts with gx_. Claude Desktop keeps it as a secret and passes it only to this extension, which sends it only to https://tylellm.com when you ask for a build.",
+      "sensitive": true,
+      "required": true
+    },
+    "output_dir": {
+      "type": "directory",
+      "title": "Folder for STEP files",
+      "description": "Where built STEP files are saved. Leave it empty to use Documents/tye-parts. If OneDrive or iCloud syncs your Documents folder, choose a folder outside it.",
+      "required": false
+    },
+    "proxy": {
+      "type": "string",
+      "title": "HTTPS proxy (optional)",
+      "description": "Leave it empty to connect directly. Enter system to use this computer's proxy settings, or a proxy address such as http://proxy.example.com:8080 (user name and password are allowed). Only http:// proxy addresses are supported; the connection to ty\\e stays encrypted.",
+      "sensitive": true,
+      "required": false
+    },
+    "ca_file": {
+      "type": "file",
+      "title": "Extra CA certificates (optional)",
+      "description": "Only for a managed work network that inspects secure connections: a PEM file with the root certificate that your IT team gives you. Leave it empty otherwise.",
+      "required": false
+    }
+  }
+}

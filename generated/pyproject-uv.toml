@@ -1,0 +1,12 @@
+# TRIAL bundle only: uv runs src/tye_mcp/tye_mcp_server.py from this folder. There is no
+# [build-system] table and [tool.uv] package is false, so uv never builds or installs the package
+# and never downloads a build backend.
+[project]
+name = "tye-mcp"
+version = "0.2.0"
+description = "Design solid CAD parts with ty\\e and save STEP files (MCP server)"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false

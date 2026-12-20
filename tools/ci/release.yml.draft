@@ -1,0 +1,189 @@
+# DRAFT, INACTIVE. GitHub Actions workflow for a tye-mcp release.
+#
+# GitHub runs workflows only from .github/workflows/. This file stays in tools/ci/ and does nothing
+# until GooveXCo decides to put the code on a CI service; then it is copied to
+# .github/workflows/release.yml in a separate, reviewed change.
+#
+# Before activation:
+#   - pin every action below to a full commit SHA (the tags here are placeholders for review);
+#   - register the PyPI Trusted Publisher for this repository, this workflow file and the
+#     environment "pypi" (https://docs.pypi.org/trusted-publishers/); no PyPI token is stored;
+#   - give the environment "pypi" a required reviewer (repository Settings > Environments > pypi >
+#     Required reviewers), and do not let the reviewer bypass it. This is the human gate for PyPI,
+#     where an uploaded file can never be replaced. Only the .mcpb is compared automatically (the
+#     committed server.json records its hash); the wheel and the sdist are not. Before approving the
+#     "PyPI" job, the reviewer compares the "Show SHA256SUMS" lines of the build job with the hash
+#     block of the release notes, which comes from the local release build. If any line differs, the
+#     reviewer rejects the job; nothing reaches PyPI, and the GitHub release stays a draft;
+#   - release.json must pass the release gate: `python -I tools/build_release.py --release` fails
+#     while any placeholder or any null owner_go entry is left, and lists each one, including each
+#     line of a hand-written public file that still holds a placeholder or a DRAFT marker;
+#   - the tag must point at the release commit, which holds the release-mode generated files.
+#     The tests check the release mode on such a tree and the draft mode on any other tree.
+#
+# Order: tests on every OS and Python version, then the release build, then the artifact
+# attestations, then PyPI (Trusted Publishing with PEP 740 attestations), then the GitHub release
+# assets. A signed .mcpb (tools/sign_mcpb.py) is not made here: signing comes before hashing and
+# publication and needs a code-signing certificate outside CI. When the release commit's server.json
+# holds the hash of a signed .mcpb, the "same bytes" step below fails on purpose, and the signed
+# files are published by hand (docs/BUILDING.md); this job then only shows whether the build
+# reproduces.
+#
+# No job sends a request to tylellm.com or a subdomain. The offline tests use fakes on 127.0.0.1
+# behind the socket guard, and tools/link_check.py refuses tylellm.com and every subdomain in code.
+
+name: release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      # Git for Windows may turn LF into CRLF at checkout (core.autocrlf=true), and the build and the
+      # tests stop on a CR byte. So every job sets it to false before its checkout.
+      - name: Keep LF line endings in the checkout
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # The cases that need POSIX file modes skip on a Windows-mounted drive only; on these runners
+      # they run.
+      - name: Offline tests (standard library only, loopback fakes)
+        run: python -I tests/run_tests.py
+
+  build:
+    name: release build
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      # Git for Windows may turn LF into CRLF at checkout (core.autocrlf=true), and the build and the
+      # tests stop on a CR byte. So every job sets it to false before its checkout.
+      - name: Keep LF line endings in the checkout
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The release commit holds the release-mode generated files (the marketplace and the Gemini
+      # extension install from git). Check them before the build, which would rewrite them.
+      - name: Committed generated files are the release-mode ones
+        run: python -I tools/gen_files.py --release --check
+      - name: Release build (fails on any placeholder, DRAFT marker or null owner_go entry)
+        run: python -I tools/build_release.py --release --dist dist
+      - name: Check SHA256SUMS and server.json against dist
+        run: python -I tools/build_release.py --check-only --dist dist
+      # The build rewrote server.json in this checkout, so --check-only alone compares the build with
+      # itself. The committed server.json (fileSha256 of the .mcpb the registry entry names) must be
+      # unchanged: otherwise this runner made other .mcpb bytes than the release commit records.
+      - name: The .mcpb has the same bytes as the committed server.json records
+        run: git diff --exit-code -- server.json
+      # The PyPI reviewer compares these lines with the hash block of the release notes (docs/BUILDING.md
+      # step 3) before approving the PyPI job. The wheel and the sdist have no automatic comparison.
+      - name: Show SHA256SUMS
+        run: cat dist/*/SHA256SUMS
+      - name: Artifact attestations (SLSA Build L2)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/*/tye-mcp-*.mcpb
+            dist/*/tye_mcp-*-py3-none-any.whl
+            dist/*/tye_mcp-*.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  # The environment "pypi" must have a required reviewer (see the header): this job waits for that
+  # person, who checks the SHA256SUMS of the build job against the release notes first.
+  pypi:
+    name: PyPI (Trusted Publishing)
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Collect the wheel and the sdist
+        run: |
+          mkdir pypi-dist
+          cp dist/*/tye_mcp-*-py3-none-any.whl dist/*/tye_mcp-*.tar.gz pypi-dist/
+      # Trusted Publishing: no stored token. The action uploads PEP 740 attestations by default.
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: pypi-dist/
+
+  github-release:
+    name: GitHub release assets
+    needs: [build, pypi]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      # The release is created as a draft; a person reads the notes and publishes it.
+      - name: Upload the public assets and SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "tye-mcp $v" \
+            --notes "tye-mcp $v. See CHANGELOG.md and docs/VERIFY.md." \
+            "dist/$v/tye-mcp-$v.mcpb" "dist/$v/tye_mcp-$v-py3-none-any.whl" \
+            "dist/$v/tye_mcp-$v.tar.gz" "dist/$v/SHA256SUMS"
+
+  links:
+    name: public docs link check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Git for Windows may turn LF into CRLF at checkout (core.autocrlf=true), and the build and the
+      # tests stop on a CR byte. So every job sets it to false before its checkout.
+      - name: Keep LF line endings in the checkout
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # link_check.py refuses tylellm.com and every subdomain before any request and on every
+      # redirect; a person checks those links in a browser.
+      - name: Check the public host documentation links
+        run: python -I tools/link_check.py --network README.md QUICKSTART.md docs/install/*.md

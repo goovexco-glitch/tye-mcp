@@ -1,0 +1,136 @@
+{
+ "features": [
+  {
+   "op": "cylinder",
+   "params": {
+    "r": 60,
+    "h": 12,
+    "axis": "z"
+   },
+   "label": "flange disc"
+  },
+  {
+   "op": "cylinder",
+   "params": {
+    "r": 30,
+    "h": 28,
+    "z": 12,
+    "axis": "z"
+   },
+   "label": "hub"
+  },
+  {
+   "op": "fuse",
+   "inputs": [
+    0,
+    1
+   ],
+   "label": "disc + hub"
+  },
+  {
+   "op": "hole",
+   "inputs": [
+    2
+   ],
+   "params": {
+    "cx": 0,
+    "cy": 0,
+    "dia": 36,
+    "depth": 40,
+    "top": 40
+   },
+   "label": "bore"
+  },
+  {
+   "op": "holeStd",
+   "inputs": [
+    3
+   ],
+   "params": {
+    "size": "M10",
+    "type": "clearance",
+    "depth": 12,
+    "cx": 45.0,
+    "cy": 0.0,
+    "top": 12
+   },
+   "label": "bolt 1"
+  },
+  {
+   "op": "holeStd",
+   "inputs": [
+    4
+   ],
+   "params": {
+    "size": "M10",
+    "type": "clearance",
+    "depth": 12,
+    "cx": 22.5,
+    "cy": 38.971,
+    "top": 12
+   },
+   "label": "bolt 2"
+  },
+  {
+   "op": "holeStd",
+   "inputs": [
+    5
+   ],
+   "params": {
+    "size": "M10",
+    "type": "clearance",
+    "depth": 12,
+    "cx": -22.5,
+    "cy": 38.971,
+    "top": 12
+   },
+   "label": "bolt 3"
+  },
+  {
+   "op": "holeStd",
+   "inputs": [
+    6
+   ],
+   "params": {
+    "size": "M10",
+    "type": "clearance",
+    "depth": 12,
+    "cx": -45.0,
+    "cy": 0.0,
+    "top": 12
+   },
+   "label": "bolt 4"
+  },
+  {
+   "op": "holeStd",
+   "inputs": [
+    7
+   ],
+   "params": {
+    "size": "M10",
+    "type": "clearance",
+    "depth": 12,
+    "cx": -22.5,
+    "cy": -38.971,
+    "top": 12
+   },
+   "label": "bolt 5"
+  },
+  {
+   "op": "holeStd",
+   "inputs": [
+    8
+   ],
+   "params": {
+    "size": "M10",
+    "type": "clearance",
+    "depth": 12,
+    "cx": 22.5,
+    "cy": -38.971,
+    "top": 12
+   },
+   "label": "bolt 6"
+  }
+ ],
+ "name": "flange_pcd90_6xM10"
+}

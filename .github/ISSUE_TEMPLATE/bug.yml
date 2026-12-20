@@ -1,0 +1,63 @@
+name: Bug report
+description: Something in tye-mcp does not work as described.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Please write in English or Thai.
+
+        **Never post your API key, an IP address or a private part.** If you posted a key by mistake,
+        open ty\e Settings > API and click Regenerate.
+
+        Security problems: do not open an issue. Read SECURITY.md and write to security@tylellm.com.
+  - type: input
+    id: version
+    attributes:
+      label: tye-mcp version
+      description: The version of the file you installed (for example tye-mcp-0.2.0.mcpb), or the first line of the `--diagnose` output (see SUPPORT.md).
+      placeholder: "tye-mcp 0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      placeholder: "Windows 11 24H2, macOS 15.2, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: AI app and its version
+      description: For example Claude Desktop, Claude Code, Cursor or VS Code, and how you installed tye-mcp.
+      placeholder: "Claude Desktop 1.2.3, extension .mcpb"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnose
+    attributes:
+      label: Output of --diagnose
+      description: |
+        Run tye-mcp with --diagnose (see SUPPORT.md) and paste the output. It does not show a key that
+        is set as the key, and it writes your home folder as ~. It does show the folder settings, so
+        never put the key into a folder setting. If you use a proxy, replace its host name with PROXY.
+        Post this output, not the log line of your AI app.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Paste the error text with its code, for example [UNREACHABLE].
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: This report holds no API key, no IP address and no private part.
+          required: true

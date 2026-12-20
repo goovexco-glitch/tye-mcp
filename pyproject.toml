@@ -1,0 +1,35 @@
+[build-system]
+requires = ["flit_core>=3.12,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "tye-mcp"
+version = "0.2.0"
+description = "Design solid CAD parts with ty\\e and save STEP files (MCP server)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Goove X Co.,Ltd."}]
+keywords = ["mcp", "cad", "step", "3d"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://tylellm.com"
+Documentation = "https://github.com/goovexco-glitch/tye-mcp#readme"
+Source = "https://github.com/goovexco-glitch/tye-mcp"
+Issues = "https://github.com/goovexco-glitch/tye-mcp/issues"
+Changelog = "https://github.com/goovexco-glitch/tye-mcp/blob/v0.2.0/CHANGELOG.md"
+
+[project.scripts]
+tye-mcp = "tye_mcp.tye_mcp_server:cli"
+
+[tool.flit.module]
+name = "tye_mcp"

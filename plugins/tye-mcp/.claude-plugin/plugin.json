@@ -1,0 +1,51 @@
+{
+  "name": "tye-mcp",
+  "displayName": "ty\\e CAD",
+  "version": "0.2.0",
+  "description": "Design solid CAD parts with ty\\e and save them as STEP files on your computer, using your own ty\\e API key.",
+  "author": {
+    "name": "Goove X Co.,Ltd.",
+    "url": "https://tylellm.com"
+  },
+  "homepage": "https://github.com/goovexco-glitch/tye-mcp#readme",
+  "repository": "https://github.com/goovexco-glitch/tye-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["cad", "step", "3d", "mcp"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/goovexco-glitch/tye-mcp#readme",
+  "supportUrl": "https://github.com/goovexco-glitch/tye-mcp/issues",
+  "privacyPolicyUrl": "https://tylellm.com/privacy",
+  "termsOfServiceUrl": "https://tylellm.com/terms",
+  "network": {
+    "hosts": ["tylellm.com"]
+  },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "ty\\e API key",
+      "description": "Your key from ty\\e Settings > API (it starts with gx_). Kept in your system's secure credential store and sent only to https://tylellm.com when you ask for a build.",
+      "sensitive": true,
+      "required": true
+    },
+    "output_dir": {
+      "type": "directory",
+      "title": "Folder for STEP files",
+      "description": "Leave it empty to use Documents/tye-parts.",
+      "required": false
+    },
+    "proxy": {
+      "type": "string",
+      "title": "HTTPS proxy (optional)",
+      "description": "off, system, or http://host:port",
+      "sensitive": true,
+      "required": false,
+      "default": "off"
+    },
+    "ca_file": {
+      "type": "file",
+      "title": "Extra CA certificates (optional)",
+      "description": "PEM file from your IT team, only for a managed work network that inspects secure connections.",
+      "required": false
+    }
+  }
+}

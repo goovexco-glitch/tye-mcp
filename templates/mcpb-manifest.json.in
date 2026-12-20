@@ -1,0 +1,118 @@
+{
+  "manifest_version": "0.3",
+  "name": "tye-mcp",
+  "display_name": "tye CAD (local)",
+  "version": "@@VERSION@@",
+  "description": "Design solid CAD parts with ty\\e and save them as STEP files on this computer, using your own ty\\e API key. The ty\\e API needs a Pro or Max plan, or an organisation account with API access (Business, Science or Security).",
+  "long_description": "tye-mcp lets Claude design a solid CAD part with ty\\e and save it as a STEP file in a folder on this computer.\n\nFour tools: tye_recipe_guide (the recipe guide, no network), tye_check_recipe (checks a recipe on this computer, no network), tye_build_step (sends the checked recipe to https://tylellm.com/cad/step with your API key and saves the STEP file) and tye_list_builds (lists saved files, no network).\n\nSent to ty\\e, only by tye_build_step: the feature list (op, params, inputs and label of each feature), the vars, the base file name, your API key and the User-Agent tye-mcp/@@VERSION@@. Not sent: the conversation, file paths or anything else on this computer. No telemetry.\n\nLimits that protect your API key and your network address from a ty\\e block: one build at a time, at least 3 seconds apart, at most 20 builds in 10 minutes, a pause after repeated failures, and at most 40% failed requests in 24 hours.\n\nOpen a saved file in ty\\e with Import STEP in the CAD workspace (File > Import STEP...).\n\nBuilt for Windows, macOS and Linux; docs/compatibility.md shows what has been tested. Needs Python 3.10 or newer; tested with Python 3.12. Documentation: @@DOCS_URL@@",
+  "author": {
+    "name": "@@AUTHOR@@",
+    "url": "@@HOMEPAGE@@"
+  },
+  "repository": {
+    "type": "git",
+    "url": "@@REPO_URL@@"
+  },
+  "homepage": "@@HOMEPAGE@@",
+  "documentation": "@@DOCS_URL@@",
+  "support": "@@SUPPORT_URL@@",
+  "icon": "icon.png",
+  "icons": [
+    {"src": "icon.png", "size": "512x512"}
+  ],
+  "server": {
+    "type": "python",
+    "entry_point": "server/tye_mcp_server.py",
+    "mcp_config": {
+      "command": "python3",
+      "args": ["-I", "${__dirname}/server/tye_mcp_server.py"],
+      "env": {
+        "TYE_API_KEY": "${user_config.api_key}",
+        "TYE_API_KEY_FILE": "",
+        "TYE_OUTPUT_DIR": "${user_config.output_dir}",
+        "TYE_PROXY": "${user_config.proxy}",
+        "TYE_CA_FILE": "${user_config.ca_file}",
+        "TYE_PYTHON": "${user_config.python_path}",
+        "TYE_BASE_URL": "",
+        "TYE_ALLOW_OTHER_BASE_URL": "",
+        "TYE_HOST": "mcpb"
+      },
+      "platform_overrides": {
+        "win32": {
+          "command": "py",
+          "args": ["-I", "${__dirname}/server/tye_mcp_server.py"]
+        },
+        "darwin": {
+          "command": "/bin/sh",
+          "args": ["${__dirname}/server/run_posix.sh"]
+        },
+        "linux": {
+          "command": "/bin/sh",
+          "args": ["${__dirname}/server/run_posix.sh"]
+        }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "tye_recipe_guide",
+      "description": "Returns one topic of the ty\\e recipe guide (overview, operations, generators, placement, examples, errors). No network call."
+    },
+    {
+      "name": "tye_check_recipe",
+      "description": "Checks a recipe or a features list on this computer and lists the errors and warnings to fix before building. No network call."
+    },
+    {
+      "name": "tye_build_step",
+      "description": "Sends a checked recipe to the ty\\e build service with your API key and saves the returned STEP file as a new file in the output folder."
+    },
+    {
+      "name": "tye_list_builds",
+      "description": "Lists the STEP files this extension has saved, newest first, with size and SHA-256. No network call."
+    }
+  ],
+  "tools_generated": false,
+  "keywords": ["cad", "step", "3d", "solid", "tye", "mcp"],
+  "license": "@@LICENSE@@",
+  "privacy_policies": ["@@PRIVACY_URL@@"],
+  "compatibility": {
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": {
+      "python": ">=3.10.0 <4.0.0"
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "ty\\e API key",
+      "description": "Your ty\\e API key from ty\\e Settings > API. It starts with gx_. Claude Desktop keeps it as a secret and passes it only to this extension, which sends it only to https://tylellm.com when you ask for a build. The ty\\e API needs a Pro or Max plan, or an organisation account with API access (Business, Science or Security).",
+      "sensitive": true,
+      "required": true
+    },
+    "output_dir": {
+      "type": "directory",
+      "title": "Folder for STEP files",
+      "description": "Where built STEP files are saved. Leave it empty to use Documents/tye-parts. If OneDrive or iCloud syncs your Documents folder, choose a folder outside it.",
+      "required": false
+    },
+    "proxy": {
+      "type": "string",
+      "title": "HTTPS proxy (optional)",
+      "description": "Leave it empty to connect directly. Enter system to use this computer's proxy settings, or a proxy address such as http://proxy.example.com:8080 (user name and password are allowed). Only http:// proxy addresses are supported; the connection to ty\\e stays encrypted.",
+      "sensitive": true,
+      "required": false
+    },
+    "ca_file": {
+      "type": "file",
+      "title": "Extra CA certificates (optional)",
+      "description": "Only for a managed work network that inspects secure connections: a PEM file with the root certificate that your IT team gives you. Leave it empty otherwise.",
+      "required": false
+    },
+    "python_path": {
+      "type": "file",
+      "title": "Python to use (optional, macOS and Linux)",
+      "description": "Leave it empty to find Python 3.10 or newer automatically. A Python set here is used only if it is 3.10 or newer and has the trusted CA certificates, or if no other Python found has them. Not used on Windows.",
+      "required": false
+    }
+  }
+}

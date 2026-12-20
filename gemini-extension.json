@@ -1,0 +1,30 @@
+{
+  "name": "tye-mcp",
+  "version": "0.2.0",
+  "description": "Design solid CAD parts with ty\\e and save them as STEP files, using your own ty\\e API key.",
+  "mcpServers": {
+    "tye": {
+      "command": "python3",
+      "args": ["-I", "${extensionPath}/src/tye_mcp/tye_mcp_server.py"],
+      "env": {
+        "TYE_API_KEY": "$TYE_API_KEY",
+        "TYE_API_KEY_FILE": "$TYE_API_KEY_FILE",
+        "TYE_OUTPUT_DIR": "$TYE_OUTPUT_DIR",
+        "TYE_PROXY": "$TYE_PROXY",
+        "TYE_CA_FILE": "$TYE_CA_FILE",
+        "TYE_BASE_URL": "",
+        "TYE_ALLOW_OTHER_BASE_URL": "",
+        "TYE_HOST": "gemini-extension",
+        "TYE_BUILD_TIMEOUT_S": "120"
+      },
+      "timeout": 150000
+    }
+  },
+  "settings": [
+    {"name": "ty\\e API key", "description": "Your key from ty\\e Settings > API (starts with gx_).", "envVar": "TYE_API_KEY", "sensitive": true},
+    {"name": "Key file (optional)", "description": "Full path of a text file that holds your ty\\e API key, for example ~/.tye/api_key. When set, it is used instead of the key above.", "envVar": "TYE_API_KEY_FILE", "sensitive": false},
+    {"name": "Folder for STEP files", "description": "Full path; leave empty for Documents/tye-parts.", "envVar": "TYE_OUTPUT_DIR", "sensitive": false},
+    {"name": "HTTPS proxy (optional)", "description": "off, system, or http://host:port; leave empty to connect directly.", "envVar": "TYE_PROXY", "sensitive": true},
+    {"name": "Extra CA certificates (optional)", "description": "Full path of a PEM file from your IT team, only for a managed work network that inspects secure connections.", "envVar": "TYE_CA_FILE", "sensitive": false}
+  ]
+}

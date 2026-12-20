@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "release_date": "2026-12-20",
+  "github_org": "goovexco-glitch",
+  "repo_name": "tye-mcp",
+  "pypi_name": "tye-mcp",
+  "registry_name": "com.tylellm/tye-mcp",
+  "marketplace_name": "tye",
+  "license_spdx": "Apache-2.0",
+  "author_name": "Goove X Co.,Ltd.",
+  "homepage": "https://tylellm.com",
+  "privacy_url": "https://tylellm.com/privacy",
+  "terms_url": "https://tylellm.com/terms",
+  "plans_url": "https://tylellm.com/#pricing",
+  "support_email": "hello@tylellm.com",
+  "security_email": "security@tylellm.com",
+  "owner_go": {
+    "licence": {"date": "2026-12-08", "note": "approved: Apache-2.0"},
+    "notice_trademark": {"date": "2026-12-20", "note": "README.md carries the approved sentence The ty\\e name and logo are trademarks of Goove X Co.,Ltd.; NOTICE carries it with the clause and are not licensed under the Apache License"},
+    "guide_ip": {"date": "2026-12-20", "note": "approved: the recipe guide ships inside the packages"},
+    "logo": {"date": "2026-12-19", "note": "approved: the ty\\e hex mark as the icon"},
+    "privacy_text": {"date": "2026-12-20", "note": "approved: no change to the ty\\e privacy notice for this release"},
+    "data_texts": {"date": "2026-12-20", "note": "approved: the README facts box, docs/DATA.md, SECURITY.md, SUPPORT.md, the plugin README, the user_config descriptions and the VERSIONING texts"},
+    "company_name": {"date": "2026-12-08", "note": "legal name: Goove X Co.,Ltd."},
+    "units_mm": {"date": "2026-12-08", "note": "/cad/step lengths are always millimetres; decimals down to 0.001 mm (1 micrometre); no unit field"},
+    "ban_wording": {"date": "2026-12-20", "note": "approved: the block and limit texts"},
+    "mailboxes": {"date": "2026-12-08", "note": "both mailboxes are read; no response time promised"},
+    "urls_checked": {"date": "2026-12-20", "note": "https://tylellm.com/ with its pricing section, /privacy, /terms, /security, /contact and /app answered 200 on 2026-12-20"},
+    "device_checks": {"date": "2026-12-20", "note": "Windows 11 with Claude Desktop passed with a test build of 0.2.0; every other platform is marked untested in docs/compatibility.md"},
+    "plugin_validate": {"date": "2026-12-20", "note": "not run; the plugin is marked untested in docs/compatibility.md"},
+    "thai": null
+  }
+}

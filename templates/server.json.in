@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "@@REGISTRY_NAME@@",
+  "title": "ty\\e CAD",
+  "description": "Design solid CAD parts with ty\\e and save STEP files locally. Needs a ty\\e API key.",
+  "version": "@@VERSION@@",
+  "websiteUrl": "@@HOMEPAGE@@",
+  "repository": {
+    "url": "@@REPO_URL@@",
+    "source": "github"
+  },
+  "icons": [
+    {"src": "@@ICON_URL@@", "mimeType": "image/png", "sizes": ["512x512"]}
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "@@PYPI_NAME@@",
+      "version": "@@VERSION@@",
+      "runtimeHint": "uvx",
+      "transport": {"type": "stdio"},
+      "environmentVariables": [
+        {"name": "TYE_API_KEY_FILE", "description": "Full path of a text file that holds your ty\\e API key, for example ~/.tye/api_key", "isRequired": false, "format": "filepath"},
+        {"name": "TYE_API_KEY", "description": "ty\\e API key (Settings > API); use TYE_API_KEY_FILE if you can", "isRequired": false, "isSecret": true, "format": "string"},
+        {"name": "TYE_OUTPUT_DIR", "description": "Folder for STEP files", "isRequired": false, "format": "filepath"}
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "@@MCPB_URL@@",
+      "fileSha256": "@@MCPB_SHA256@@",
+      "transport": {"type": "stdio"}
+    }
+  ]
+}

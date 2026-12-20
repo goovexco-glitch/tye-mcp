@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: @@PYPI_NAME@@
+Version: @@VERSION@@
+Summary: Design solid CAD parts with ty\e and save STEP files (MCP server)
+Author: @@AUTHOR@@
+License-Expression: @@LICENSE@@
+License-File: LICENSE
+License-File: NOTICE
+Project-URL: Homepage, @@HOMEPAGE@@
+Project-URL: Documentation, @@DOCS_URL@@
+Project-URL: Source, @@REPO_URL@@
+Project-URL: Issues, @@SUPPORT_URL@@
+Project-URL: Changelog, @@REPO_URL@@/blob/v@@VERSION@@/CHANGELOG.md
+Requires-Python: >=3.10
+Keywords: mcp,cad,step,3d
+Classifier: Development Status :: 4 - Beta
+Classifier: Environment :: Console
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Topic :: Multimedia :: Graphics :: 3D Modeling
+Description-Content-Type: text/markdown

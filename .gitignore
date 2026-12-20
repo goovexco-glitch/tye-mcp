@@ -1,0 +1,4 @@
+dist/
+tests/_tmp/
+__pycache__/
+*.pyc

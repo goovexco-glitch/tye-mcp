@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem (private)
+    url: https://github.com/goovexco-glitch/tye-mcp/blob/main/SECURITY.md
+    about: Do not open a public issue. Read SECURITY.md and write to security@tylellm.com.
+  - name: Account, plan or billing
+    url: https://tylellm.com/contact
+    about: Questions about your ty\e account, plan or billing.

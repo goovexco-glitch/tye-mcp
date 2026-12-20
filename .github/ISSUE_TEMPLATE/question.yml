@@ -1,0 +1,49 @@
+name: Question
+description: Ask how to install or use tye-mcp.
+title: "[question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please write in English or Thai. The FAQ (docs/FAQ.md) and the error codes (docs/errors.md)
+        may already have the answer.
+
+        **Never post your API key, an IP address or a private part.**
+
+        Account, plan and billing questions: https://tylellm.com/contact
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: tye-mcp version
+      placeholder: "tye-mcp 0.2.0"
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+  - type: input
+    id: host
+    attributes:
+      label: AI app and its version
+  - type: textarea
+    id: diagnose
+    attributes:
+      label: Output of --diagnose (optional)
+      description: |
+        See SUPPORT.md. It does not show a key that is set as the key, and it writes your home folder
+        as ~. It does show the folder settings, so never put the key into a folder setting. If you use
+        a proxy, replace its host name with PROXY.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: This question holds no API key, no IP address and no private part.
+          required: true
