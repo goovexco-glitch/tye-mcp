@@ -31,6 +31,9 @@ tye-mcp is also on PyPI: https://pypi.org/project/tye-mcp/. GooveXCo publishes t
 repository. The config entries on the install pages run it with `uvx tye-mcp@0.2.0`. Each page also
 has a source form without uv.
 
+The MCP Registry entry is com.tylellm/tye-mcp
+(https://registry.modelcontextprotocol.io/v0.1/servers/com.tylellm%2Ftye-mcp/versions/latest).
+
 ChatGPT and Claude on the web or on a phone cannot start programs on your computer, so they cannot
 use tye-mcp. On the ChatGPT desktop app, see the Codex snippet (not tested).
 

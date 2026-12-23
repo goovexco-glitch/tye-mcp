@@ -72,9 +72,12 @@ Get tye-mcp only from these places:
 - the MCP Registry name com.tylellm/tye-mcp,
 - and links on https://tylellm.com.
 
-tye-mcp 0.2.0 is on GitHub and on PyPI. GooveXCo publishes the PyPI project
+tye-mcp 0.2.0 is on GitHub, on PyPI and in the MCP Registry. GooveXCo publishes the PyPI project
 https://pypi.org/project/tye-mcp/ from this repository. Its wheel and sdist are the same files as on
-the GitHub release page. tye-mcp is not in the MCP Registry yet.
+the GitHub release page. GooveXCo also publishes the MCP Registry entry com.tylellm/tye-mcp from
+server.json in this repository
+(https://registry.modelcontextprotocol.io/v0.1/servers/com.tylellm%2Ftye-mcp/versions/latest). The
+entry names the same PyPI package and the same .mcpb file, with its SHA-256 checksum.
 
 Check the SHA-256 checksum of a download before you install (docs/VERIFY.md). See
 [VERIFY.md](VERIFY.md).
