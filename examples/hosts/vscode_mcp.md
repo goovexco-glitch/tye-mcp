@@ -4,8 +4,8 @@ Snippet: `vscode_mcp.json`. Checked against https://code.visualstudio.com/docs/a
 
 Status: untested.
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use the uvx
-form of this snippet: use the route in "Without uv" below.
+The snippet runs tye-mcp with uvx from the PyPI project https://pypi.org/project/tye-mcp/.
+GooveXCo publishes that project from this repository. Without uv, see "Without uv" below.
 
 VS Code asks for the key the first time the server starts and keeps it as a secret input. VS Code calls this file format the local harness format and marks it as deprecated.
 
@@ -19,7 +19,7 @@ Merge the `tye` entry into the `servers` part of the existing file.
 ## Command
 
 This app may not see your shell PATH when it starts from a menu, the Dock or Finder.
-Replace ABSOLUTE_PATH_TO_UVX with the output of `which uvx` (macOS, Linux) or `where uvx` (Windows).
+Replace ABSOLUTE_PATH_TO_UVX with the output of `which uvx` (macOS, Linux) or `where.exe uvx` (Windows).
 The snippet runs `uvx tye-mcp@0.2.0`, the version this snippet was made for.
 
 ## The API key

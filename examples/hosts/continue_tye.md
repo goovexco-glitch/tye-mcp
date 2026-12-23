@@ -4,8 +4,8 @@ Snippet: `continue_tye.yaml`. Checked against https://docs.continue.dev/customiz
 
 Status: untested.
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use the uvx
-form of this snippet: use the route in "Without uv" below.
+The snippet runs tye-mcp with uvx from the PyPI project https://pypi.org/project/tye-mcp/.
+GooveXCo publishes that project from this repository. Without uv, see "Without uv" below.
 
 Store the key as the Continue secret TYE_API_KEY. The block reads it with ${{ secrets.TYE_API_KEY }}.
 
@@ -18,7 +18,7 @@ Save the block as its own file in that folder.
 ## Command
 
 This app may not see your shell PATH when it starts from a menu, the Dock or Finder.
-Replace ABSOLUTE_PATH_TO_UVX with the output of `which uvx` (macOS, Linux) or `where uvx` (Windows).
+Replace ABSOLUTE_PATH_TO_UVX with the output of `which uvx` (macOS, Linux) or `where.exe uvx` (Windows).
 The snippet runs `uvx tye-mcp@0.2.0`, the version this snippet was made for.
 
 ## The API key

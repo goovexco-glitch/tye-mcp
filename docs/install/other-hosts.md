@@ -4,9 +4,9 @@ This page has a generic recipe and one section per AI app. Each section says whi
 checked against, and whether tye-mcp was tested there. The config files are also in
 `examples/hosts/`.
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use
-`uvx tye-mcp` or `pip install tye-mcp`. Use the source form: step 1 of the generic recipe below. The
-uvx entries on this page are for the time after the PyPI release.
+The uvx entries on this page run tye-mcp from the PyPI project https://pypi.org/project/tye-mcp/.
+GooveXCo publishes that project from this repository. Without uv, use the source form: step 2 of the
+generic recipe below.
 
 ## Create the key file
 
@@ -53,13 +53,12 @@ the file at every build, so after a new key you only update the file.
 
 Any AI app that can start a local MCP server over stdio can use tye-mcp.
 
-1. Source form: the full path of Python 3.10 or newer as the command, with the arguments `-I` and the
+1. With uv: `uvx` with the argument `tye-mcp@0.2.0`. Desktop apps may not see the PATH of your
+   terminal. For them, use the full path from `which uvx` (macOS, Linux) or `where.exe uvx` (Windows).
+2. Source form: the full path of Python 3.10 or newer as the command, with the arguments `-I` and the
    full path of `src/tye_mcp/tye_mcp_server.py`. Get `tye_mcp-0.2.0.tar.gz` from the release page,
    check it ([../VERIFY.md](../VERIFY.md)) and unpack it. Keep the `guide` folder next to
    `tye_mcp_server.py`. On Windows the command can be `py` with the arguments `-3`, `-I` and the path.
-2. After the PyPI release only: `uvx` with the argument `tye-mcp@0.2.0`. Desktop apps may not see the
-   PATH of your terminal. For them, use the full path from `which uvx` (macOS, Linux) or `where uvx`
-   (Windows).
 3. Environment: `TYE_API_KEY_FILE` set to `~/.tye/api_key`.
 4. Optional: a longer build budget with `TYE_BUILD_TIMEOUT_S` (10 to 120 seconds). Use it only if the
    AI app waits longer than the budget.
@@ -92,8 +91,8 @@ extension does not get the variables of your shell, only the ones that its setti
 user variable TYE_API_KEY_FILE does not reach it.
 
 Manual route: add this entry to `~/.gemini/settings.json` (also in
-`examples/hosts/gemini_settings.json`). Until tye-mcp is on PyPI, use the source form of the
-[generic recipe](#generic-stdio-recipe) (step 1) in place of the uvx command and `tye-mcp@0.2.0`:
+`examples/hosts/gemini_settings.json`). Without uv, use the source form of the
+[generic recipe](#generic-stdio-recipe) (step 2) in place of the uvx command and `tye-mcp@0.2.0`:
 
 ```json
 {
@@ -116,9 +115,9 @@ Checked against https://developers.openai.com/codex/mcp on 2026-12-08.
 
 Status: untested.
 
-Add this to `~/.codex/config.toml` (also in `examples/hosts/codex_config.toml`). Until tye-mcp is
-on PyPI, use the source form of the [generic recipe](#generic-stdio-recipe) (step 1) in place of the
-uvx command and `tye-mcp@0.2.0`:
+Add this to `~/.codex/config.toml` (also in `examples/hosts/codex_config.toml`). Without uv, use the
+source form of the [generic recipe](#generic-stdio-recipe) (step 2) in place of the uvx command and
+`tye-mcp@0.2.0`:
 
 ```toml
 [mcp_servers.tye]
@@ -131,7 +130,7 @@ tool_timeout_sec = 150
 Codex waits 60 seconds for a tool call by default. That is too short, so the entry sets 150.
 
 The ChatGPT desktop app reads the same file (not tested). It may not see the PATH of your terminal.
-Then use the full path of Python (or, after the PyPI release, of uvx) as `command`.
+Then use the full path of uvx (or, for the source form, of Python) as `command`.
 
 ## GitHub Copilot CLI
 
@@ -142,8 +141,8 @@ https://code.visualstudio.com/docs/agents/reference/mcp-configuration on 2026-12
 Status: untested.
 
 Add the `tye` entry to `~/.copilot/mcp-config.json` (also in `examples/hosts/copilot_mcp-config.json`).
-Until tye-mcp is on PyPI, use the source form of the [generic recipe](#generic-stdio-recipe) (step 1)
-in place of the uvx command and `tye-mcp@0.2.0`:
+Without uv, use the source form of the [generic recipe](#generic-stdio-recipe) (step 2) in place of
+the uvx command and `tye-mcp@0.2.0`:
 
 ```json
 {
@@ -171,8 +170,8 @@ Status: untested.
 
 The config file is `~/.codeium/windsurf/mcp_config.json` or `~/.config/devin/mcp_config.json`. Which
 one your version uses is not confirmed. Add the `tye` entry inside `"mcpServers"` (also in
-`examples/hosts/windsurf_mcp_config.json`). Until tye-mcp is on PyPI, use the source form of the
-[generic recipe](#generic-stdio-recipe) (step 1) in place of the uvx command and `tye-mcp@0.2.0`:
+`examples/hosts/windsurf_mcp_config.json`). Without uv, use the source form of the
+[generic recipe](#generic-stdio-recipe) (step 2) in place of the uvx command and `tye-mcp@0.2.0`:
 
 ```json
 {
@@ -186,7 +185,7 @@ one your version uses is not confirmed. Add the `tye` entry inside `"mcpServers"
 }
 ```
 
-After the PyPI release, replace ABSOLUTE_PATH_TO_UVX with the output of `which uvx` or `where uvx`.
+Replace ABSOLUTE_PATH_TO_UVX with the output of `which uvx` or `where.exe uvx`.
 
 ## Zed
 
@@ -195,8 +194,8 @@ Checked against https://zed.dev/docs/ai/mcp on 2026-12-08.
 Status: untested.
 
 Open the Zed settings and add the `tye` entry inside `"context_servers"` (also in
-`examples/hosts/zed_settings.json`). Until tye-mcp is on PyPI, use the source form of the
-[generic recipe](#generic-stdio-recipe) (step 1) in place of the uvx command and `tye-mcp@0.2.0`:
+`examples/hosts/zed_settings.json`). Without uv, use the source form of the
+[generic recipe](#generic-stdio-recipe) (step 2) in place of the uvx command and `tye-mcp@0.2.0`:
 
 ```json
 {
@@ -217,8 +216,8 @@ Checked against https://www.jetbrains.com/help/ai-assistant/mcp.html on 2026-12-
 Status: untested.
 
 Add the `tye` entry in the MCP settings of AI Assistant (also in `examples/hosts/jetbrains_mcp.json`).
-Until tye-mcp is on PyPI, use the source form of the [generic recipe](#generic-stdio-recipe) (step 1)
-in place of the uvx command and `tye-mcp@0.2.0`:
+Without uv, use the source form of the [generic recipe](#generic-stdio-recipe) (step 2) in place of
+the uvx command and `tye-mcp@0.2.0`:
 
 ```json
 {
@@ -249,8 +248,8 @@ Checked against https://docs.cline.bot/mcp/configuring-mcp-servers on 2026-12-08
 Status: untested.
 
 Open the Cline MCP settings and add the `tye` entry to `cline_mcp_settings.json` (also in
-`examples/hosts/cline_mcp_settings.json`). Until tye-mcp is on PyPI, use the source form of the
-[generic recipe](#generic-stdio-recipe) (step 1) in place of the uvx command and `tye-mcp@0.2.0`:
+`examples/hosts/cline_mcp_settings.json`). Without uv, use the source form of the
+[generic recipe](#generic-stdio-recipe) (step 2) in place of the uvx command and `tye-mcp@0.2.0`:
 
 ```json
 {
@@ -275,9 +274,9 @@ Checked against https://docs.continue.dev/customize/deep-dives/mcp on 2026-12-08
 
 Status: untested.
 
-Add this block to your Continue config (also in `examples/hosts/continue_tye.yaml`). Until tye-mcp is
-on PyPI, use the source form of the [generic recipe](#generic-stdio-recipe) (step 1) in place of the
-uvx command and `tye-mcp@0.2.0`. Store the key as a Continue secret named TYE_API_KEY:
+Add this block to your Continue config (also in `examples/hosts/continue_tye.yaml`). Without uv, use
+the source form of the [generic recipe](#generic-stdio-recipe) (step 2) in place of the uvx command
+and `tye-mcp@0.2.0`. Store the key as a Continue secret named TYE_API_KEY:
 
 ```yaml
 name: tye
@@ -301,9 +300,9 @@ was not read.
 Status: untested.
 
 The config file is `~/.gemini/config/mcp_config.json` (not confirmed). Use the entry of the manual
-Gemini CLI route (also in `examples/hosts/antigravity_mcp_config.json`). Until tye-mcp is on PyPI,
-use the source form of the [generic recipe](#generic-stdio-recipe) (step 1) in place of the uvx
-command and `tye-mcp@0.2.0`.
+Gemini CLI route (also in `examples/hosts/antigravity_mcp_config.json`). Without uv, use the source
+form of the [generic recipe](#generic-stdio-recipe) (step 2) in place of the uvx command and
+`tye-mcp@0.2.0`.
 
 ## Hosts that cannot run tye-mcp
 

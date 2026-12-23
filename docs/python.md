@@ -78,9 +78,11 @@ In a JSON config on Windows, write each backslash twice, or use forward slashes.
 
 ## Why -I
 
-The tye-mcp server always runs with `python -I`. The `-I` flag starts Python in isolated mode.
-Python then ignores the PYTHON* environment variables, your user site-packages folder and the current
-folder. Code that is installed into that Python itself still loads, so use a Python that you trust.
+The source form, the Claude Desktop extension, the Claude Code plugin and the Gemini CLI extension
+run the tye-mcp server with `python -I`. `uvx tye-mcp` and the `tye-mcp` command from pip do not use
+`-I`. The `-I` flag starts Python in isolated mode. Python then ignores the PYTHON* environment
+variables, your user site-packages folder and the current folder. Code that is installed into that
+Python itself still loads, so use a Python that you trust.
 
 One start is not isolated. On macOS and Linux, Claude Desktop may start the launcher of the extension
 (run_posix.sh) with its own Python and without `-I`. That first start reads the PYTHON* variables (for
@@ -90,10 +92,9 @@ starts the server with `-I`. This is not tested on a Mac or in Claude Desktop.
 
 ## uv and uvx
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use
-`uvx tye-mcp` or `pip install tye-mcp`: a package with that name on PyPI is not from this repository.
-Use the source form of each install page.
+tye-mcp is on PyPI: https://pypi.org/project/tye-mcp/. GooveXCo publishes that project from this
+repository.
 
-After the PyPI release, many configs can use `uvx tye-mcp@0.2.0`. uvx comes with uv, a Python tool
-from Astral (https://docs.astral.sh/uv/). uvx downloads tye-mcp from PyPI and runs it. Installing uv
-is your choice.
+Many configs use `uvx tye-mcp@0.2.0`. uvx comes with uv, a Python tool from Astral
+(https://docs.astral.sh/uv/). uvx downloads tye-mcp from PyPI and runs it. Installing uv is your
+choice. Without uv, use the source form of each install page.

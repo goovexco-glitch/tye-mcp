@@ -27,6 +27,10 @@ New to tye-mcp? [QUICKSTART.md](QUICKSTART.md) takes about 5 minutes.
 - Gemini CLI, Codex, Copilot CLI, Windsurf, Zed, JetBrains, Cline, Continue and other MCP apps:
   [docs/install/other-hosts.md](docs/install/other-hosts.md)
 
+tye-mcp is also on PyPI: https://pypi.org/project/tye-mcp/. GooveXCo publishes that project from this
+repository. The config entries on the install pages run it with `uvx tye-mcp@0.2.0`. Each page also
+has a source form without uv.
+
 ChatGPT and Claude on the web or on a phone cannot start programs on your computer, so they cannot
 use tye-mcp. On the ChatGPT desktop app, see the Codex snippet (not tested).
 
@@ -66,7 +70,7 @@ once.
   from source.
 - **Where to get it.** Get tye-mcp only from these places:
   - the GitHub repository https://github.com/goovexco-glitch/tye-mcp and its releases,
-  - the PyPI project tye-mcp linked from that repository,
+  - the PyPI project tye-mcp linked from that repository (https://pypi.org/project/tye-mcp/),
   - the MCP Registry name com.tylellm/tye-mcp,
   - and links on https://tylellm.com.
 

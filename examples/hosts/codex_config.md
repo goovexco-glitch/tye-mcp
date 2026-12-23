@@ -4,8 +4,8 @@ Snippet: `codex_config.toml`. Checked against https://learn.chatgpt.com/docs/ext
 
 Status: untested.
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use the uvx
-form of this snippet: use the route in "Without uv" below.
+The snippet runs tye-mcp with uvx from the PyPI project https://pypi.org/project/tye-mcp/.
+GooveXCo publishes that project from this repository. Without uv, see "Without uv" below.
 
 The ChatGPT desktop app reads the same file (not tested). Desktop apps may not see your shell PATH: there, write the full path of uvx (which uvx or where uvx) as the command.
 

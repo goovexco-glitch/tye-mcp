@@ -4,8 +4,8 @@ Do not ask the user for the ty\e API key and do not create the key file. Ask the
 
 tye-mcp is a local MCP server. It designs solid CAD parts with ty\e and saves them as STEP files.
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use `uvx tye-mcp`
-or `pip install tye-mcp`. Always use the source form of step 3.
+tye-mcp is also on PyPI (https://pypi.org/project/tye-mcp/). GooveXCo publishes that project from
+this repository. This guide uses the source form of step 3, because it needs only Python.
 
 ## 1. Check Python
 

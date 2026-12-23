@@ -396,10 +396,10 @@ def twin_bytes(h, v, market="tye"):
     checked = ("Checked against a search summary of %s on %s." if h.get("summary_only")
                else "Checked against %s on %s.") % (h["url"], CHECKED_ON)
     out += ["Snippet: `%s`. %s" % (f, checked), "", "Status: untested.", ""]
-    # round 1 of 0.2.0 is GitHub only: until the repository links the PyPI project, the uvx form would
-    # run whatever package holds the name there, with the key file in its environment
-    out += ["tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use the uvx",
-            "form of this snippet: use the route in \"Without uv\" below.", ""]
+    # the uvx form runs the PyPI project tye-mcp, which GooveXCo publishes from this repository; the
+    # route in "Without uv" needs only Python
+    out += ["The snippet runs tye-mcp with uvx from the PyPI project https://pypi.org/project/tye-mcp/.",
+            "GooveXCo publishes that project from this repository. Without uv, see \"Without uv\" below.", ""]
     if h.get("first"):
         out += [h["first"].replace("{v}", v).replace("{m}", market), ""]
     out += ["## Where it goes", ""]
@@ -413,7 +413,7 @@ def twin_bytes(h, v, market="tye"):
     if h["gui"]:
         out += ["This app may not see your shell PATH when it starts from a menu, the Dock or Finder.",
                 "Replace ABSOLUTE_PATH_TO_UVX with the output of `which uvx` (macOS, Linux) or "
-                "`where uvx` (Windows).",
+                "`where.exe uvx` (Windows).",
                 "The snippet runs `uvx tye-mcp@%s`, the version this snippet was made for." % v]
     else:
         out += ["The snippet runs `uvx tye-mcp@%s` with uvx from your PATH." % v]

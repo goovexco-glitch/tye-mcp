@@ -4,8 +4,8 @@ Snippet: `copilot_mcp-config.json`. Checked against https://docs.github.com/en/c
 
 Status: untested.
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use the uvx
-form of this snippet: use the route in "Without uv" below.
+The snippet runs tye-mcp with uvx from the PyPI project https://pypi.org/project/tye-mcp/.
+GooveXCo publishes that project from this repository. Without uv, see "Without uv" below.
 
 The entry sets "type": "local" and "tools": ["*"], as every example of the Copilot CLI documentation does. "*" turns on all four tye tools.
 

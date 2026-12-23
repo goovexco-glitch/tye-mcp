@@ -46,10 +46,16 @@ To remove the plugin, run `/plugin uninstall tye-mcp@tye`.
 2. Run the command for your system in a terminal.
 3. Start a new Claude Code session and run `/mcp`. Expected: the server `tye` shows as connected.
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, use one of the two source
-commands below, not the uv command. For them, download `tye_mcp-0.2.0.tar.gz` from the release page,
-check it ([../VERIFY.md](../VERIFY.md)) and unpack it. Keep the `guide` folder next to
-`tye_mcp_server.py`.
+With uv (Windows PowerShell, macOS or Linux). uvx runs tye-mcp from the PyPI project
+https://pypi.org/project/tye-mcp/ (see [../python.md](../python.md#uv-and-uvx)):
+
+```
+claude mcp add --env TYE_API_KEY_FILE=~/.tye/api_key --env TYE_BUILD_TIMEOUT_S=120 --transport stdio --scope user tye -- uvx tye-mcp@0.2.0
+```
+
+Without uv, use one of the two source commands below. For them, download `tye_mcp-0.2.0.tar.gz` from
+the release page, check it ([../VERIFY.md](../VERIFY.md)) and unpack it. Keep the `guide` folder next
+to `tye_mcp_server.py`.
 
 Windows (PowerShell). Move the unpacked folder `tye_mcp-0.2.0` to `C:\tye-mcp` first:
 
@@ -61,12 +67,6 @@ macOS or Linux (Terminal). Move the unpacked folder `tye_mcp-0.2.0` to `~/tye-mc
 
 ```
 claude mcp add --env TYE_API_KEY_FILE=~/.tye/api_key --env TYE_BUILD_TIMEOUT_S=120 --transport stdio --scope user tye -- python3 -I ~/tye-mcp/src/tye_mcp/tye_mcp_server.py
-```
-
-With uv, only after the PyPI release (Windows PowerShell, macOS or Linux):
-
-```
-claude mcp add --env TYE_API_KEY_FILE=~/.tye/api_key --env TYE_BUILD_TIMEOUT_S=120 --transport stdio --scope user tye -- uvx tye-mcp@0.2.0
 ```
 
 The option `--scope user` must come right before the server name `tye`. If an `--env` option comes

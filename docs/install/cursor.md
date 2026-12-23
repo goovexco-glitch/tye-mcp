@@ -5,13 +5,14 @@ docs.grok.com.
 
 Status: untested. See [../compatibility.md](../compatibility.md).
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use the uvx entry
-of this page. Use the [source form](#without-uv-source-form) at the end of this page.
+The entry on this page runs tye-mcp with uvx from the PyPI project https://pypi.org/project/tye-mcp/.
+Without uv, use the [source form](#without-uv-source-form) at the end of this page.
 
 ## Before you start
 
 1. Create the key file. The steps are in [other-hosts.md](other-hosts.md#create-the-key-file).
-2. Use the source form at the end of this page. After the PyPI release you can install uv instead.
+2. Install uv ([../python.md](../python.md#uv-and-uvx)), or use the source form at the end of this
+   page.
 3. For the uvx entry, find the full path of uvx. Cursor may not see the PATH of your terminal, so the
    config needs the full path.
 

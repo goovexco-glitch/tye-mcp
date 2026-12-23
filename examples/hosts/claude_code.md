@@ -4,8 +4,8 @@ Snippet: `claude_code.txt`. Checked against https://code.claude.com/docs/en/mcp 
 
 Status: untested.
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use the uvx
-form of this snippet: use the route in "Without uv" below.
+The snippet runs tye-mcp with uvx from the PyPI project https://pypi.org/project/tye-mcp/.
+GooveXCo publishes that project from this repository. Without uv, see "Without uv" below.
 
 The plugin route is easier: /plugin marketplace add, then /plugin install tye-mcp@tye. Use this command when you do not want the plugin, or on Windows without the Python install manager.
 

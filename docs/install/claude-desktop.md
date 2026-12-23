@@ -119,21 +119,18 @@ shows only once.
 
 Use this only if the extension does not install. Do not use it together with the extension.
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use the uvx entry:
-use the full path of Python instead, in the source form below.
+The entry runs tye-mcp with uvx from the PyPI project https://pypi.org/project/tye-mcp/ (see
+[../python.md](../python.md#uv-and-uvx)). Without uv, use the source form at the end of this section.
 
 1. Create the key file. The steps are in
    [other-hosts.md](other-hosts.md#create-the-key-file).
-2. Download `tye_mcp-0.2.0.tar.gz` from the release page, check it ([../VERIFY.md](../VERIFY.md))
-   and unpack it. Keep the `guide` folder next to `tye_mcp_server.py`.
-3. Find the full path of Python ([../python.md](../python.md)).
-4. In Claude Desktop, open Settings > Developer > Edit Config. This opens the folder with
+2. Find the full path of uvx: the output of `where.exe uvx` (Windows) or `which uvx` (macOS, Linux).
+3. In Claude Desktop, open Settings > Developer > Edit Config. This opens the folder with
    `claude_desktop_config.json`.
-5. MERGE the `tye` entry into the file. Do not paste a second `{...}` object after the first. If the
+4. MERGE the `tye` entry into the file. Do not paste a second `{...}` object after the first. If the
    file already has `"mcpServers"`, add the `"tye"` entry inside it, with a comma before it.
-6. Replace FULL_PATH_TO_PYTHON with the path from step 3, and FULL_PATH_TO with the full path of the
-   unpacked folder. In JSON, write each backslash twice.
-7. Quit Claude Desktop completely and start it again. On Windows, right-click the Claude icon in the
+5. Replace ABSOLUTE_PATH_TO_UVX with the path from step 2. In JSON, write each backslash twice.
+6. Quit Claude Desktop completely and start it again. On Windows, right-click the Claude icon in the
    system tray and choose Quit. On macOS, choose Claude > Quit.
 
 Where the config file is:
@@ -145,22 +142,7 @@ Where the config file is:
 The app-package build of Claude Desktop on Windows can use another folder. Use the file that Edit
 Config opens.
 
-The entry in the source form:
-
-```json
-{
-  "mcpServers": {
-    "tye": {
-      "command": "FULL_PATH_TO_PYTHON",
-      "args": ["-I", "FULL_PATH_TO/src/tye_mcp/tye_mcp_server.py"],
-      "env": {"TYE_API_KEY_FILE": "~/.tye/api_key"}
-    }
-  }
-}
-```
-
-After the PyPI release you can use uvx instead (also in `examples/hosts/claude_desktop_config.json`).
-Replace ABSOLUTE_PATH_TO_UVX with the output of `where uvx` (Windows) or `which uvx` (macOS, Linux):
+The entry with uvx (also in `examples/hosts/claude_desktop_config.json`):
 
 ```json
 {
@@ -168,6 +150,24 @@ Replace ABSOLUTE_PATH_TO_UVX with the output of `where uvx` (Windows) or `which 
     "tye": {
       "command": "ABSOLUTE_PATH_TO_UVX",
       "args": ["tye-mcp@0.2.0"],
+      "env": {"TYE_API_KEY_FILE": "~/.tye/api_key"}
+    }
+  }
+}
+```
+
+The source form, without uv: download `tye_mcp-0.2.0.tar.gz` from the release page, check it
+([../VERIFY.md](../VERIFY.md)) and unpack it. Keep the `guide` folder next to `tye_mcp_server.py`.
+In step 2, find the full path of Python instead ([../python.md](../python.md)). In step 4, use the
+entry below. In step 5, replace FULL_PATH_TO_PYTHON with that path, and FULL_PATH_TO with the full
+path of the unpacked folder:
+
+```json
+{
+  "mcpServers": {
+    "tye": {
+      "command": "FULL_PATH_TO_PYTHON",
+      "args": ["-I", "FULL_PATH_TO/src/tye_mcp/tye_mcp_server.py"],
       "env": {"TYE_API_KEY_FILE": "~/.tye/api_key"}
     }
   }

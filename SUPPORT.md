@@ -22,6 +22,8 @@ Post the `--diagnose` output, not the log line of your AI app.
 
 How to run it:
 
+- From PyPI: `uvx tye-mcp@0.2.0 --diagnose`, or `tye-mcp --diagnose` after `pip install tye-mcp`.
+
 - From the source on Windows (PowerShell):
 
   ```
@@ -33,10 +35,6 @@ How to run it:
   ```
   python3 -I ~/tye-mcp/src/tye_mcp/tye_mcp_server.py --diagnose
   ```
-
-- After the PyPI release only (tye-mcp is not on PyPI yet; until this repository links the PyPI
-  project, do not use these): `uvx tye-mcp@0.2.0 --diagnose`, or `tye-mcp --diagnose` after
-  `pip install tye-mcp`.
 
 - Claude Desktop extension: the extension log names the server file. On macOS and Linux it names the
   launcher `run_posix.sh`, and `tye_mcp_server.py` is in the same folder; a `tye-mcp:` line with

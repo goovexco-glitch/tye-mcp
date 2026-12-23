@@ -68,12 +68,13 @@ cannot see other computers. See [network.md](network.md).
 Get tye-mcp only from these places:
 
 - the GitHub repository https://github.com/goovexco-glitch/tye-mcp and its releases,
-- the PyPI project tye-mcp linked from that repository,
+- the PyPI project tye-mcp linked from that repository (https://pypi.org/project/tye-mcp/),
 - the MCP Registry name com.tylellm/tye-mcp,
 - and links on https://tylellm.com.
 
-tye-mcp 0.2.0 is on GitHub only for now. It is not on PyPI or in the MCP Registry yet. Until this
-repository links the PyPI project, a PyPI project named tye-mcp is not from this repository.
+tye-mcp 0.2.0 is on GitHub and on PyPI. GooveXCo publishes the PyPI project
+https://pypi.org/project/tye-mcp/ from this repository. Its wheel and sdist are the same files as on
+the GitHub release page. tye-mcp is not in the MCP Registry yet.
 
 Check the SHA-256 checksum of a download before you install (docs/VERIFY.md). See
 [VERIFY.md](VERIFY.md).

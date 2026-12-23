@@ -7,12 +7,13 @@ Status: untested. See [../compatibility.md](../compatibility.md).
 
 VS Code asks for the key once and keeps it in its own secret storage. So you need no key file here.
 
-tye-mcp is not on PyPI yet. Until this repository links the PyPI project, do not use the uvx entry
-of this page. Use the [source form](#without-uv-source-form) at the end of this page.
+The entry on this page runs tye-mcp with uvx from the PyPI project https://pypi.org/project/tye-mcp/.
+Without uv, use the [source form](#without-uv-source-form) at the end of this page.
 
 ## Before you start
 
-1. Use the source form at the end of this page. After the PyPI release you can install uv instead.
+1. Install uv ([../python.md](../python.md#uv-and-uvx)), or use the source form at the end of this
+   page.
 2. For the uvx entry, find the full path of uvx. VS Code may not see the PATH of your terminal, so the
    config needs the full path.
 
